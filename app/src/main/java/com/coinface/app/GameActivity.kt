@@ -14,6 +14,7 @@ class GameActivity : Activity() {
 
         val root = findViewById<FrameLayout>(R.id.gameRoot)
         val coin = findViewById<ImageView>(R.id.coinFace)
+        coin.setImageResource(Sprite.drawable(this))
 
         coin.setOnClickListener {
             val minX = root.paddingLeft

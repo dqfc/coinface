@@ -3,6 +3,7 @@
     <string name="play">Play</string>
     <string name="badog">Badog</string>
     <string name="back">Back</string>
+    <string name="door_face">Mr.DoorFace</string>
     <string name="share">Share</string>
     <string name="share_text">I just scored %1$d on the Mr.CoinFace App. #BadogTime #MrCoinFace #WhatsApp</string>
 </resources>
