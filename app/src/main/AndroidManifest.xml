@@ -18,6 +18,15 @@
         </activity>
 
         <activity
+            android:name=".FlyActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".ScoreActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".GameActivity"
             android:exported="false" />
     </application>

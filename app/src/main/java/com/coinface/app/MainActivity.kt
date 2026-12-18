@@ -11,6 +11,9 @@ class MainActivity : Activity() {
         setContentView(R.layout.activity_main)
 
         findViewById<Button>(R.id.playButton).setOnClickListener {
+            startActivity(Intent(this, FlyActivity::class.java))
+        }
+        findViewById<Button>(R.id.badogButton).setOnClickListener {
             startActivity(Intent(this, GameActivity::class.java))
         }
     }
