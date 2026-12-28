@@ -1,0 +1,24 @@
+appId: com.coinface.app
+productName: Mr.CoinFace App
+directories:
+  buildResources: installer
+  output: out
+files:
+  - src/main.js
+  - dist/**
+electronLanguages: [en-US]
+win:
+  target: nsis
+  icon: installer/icon.ico
+nsis:
+  artifactName: Mr.CoinFace App Installer.${ext}
+  include: installer/installer.nsh
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Mr.CoinFace App
+  uninstallDisplayName: Mr.CoinFace App
+  # Only on a real uninstall. Installing a newer version keeps the player's progress.
+  deleteAppDataOnUninstall: true

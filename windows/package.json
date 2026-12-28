@@ -1,0 +1,24 @@
+{
+  "name": "mrcoinface",
+  "productName": "Mr.CoinFace App",
+  "version": "0.0.9",
+  "description": "Mr.CoinFace App for Windows",
+  "author": "Mr.CoinFace App",
+  "private": true,
+  "main": "src/main.js",
+  "scripts": {
+    "bundle": "node bundle.mjs",
+    "start": "npm run bundle && electron .",
+    "test": "node --test test/game.test.mjs",
+    "smoke": "node test/smoke.mjs",
+    "installer": "npm run bundle && electron-builder --win nsis --x64 --publish never"
+  },
+  "devDependencies": {
+    "@fontsource/roboto": "6.0.1",
+    "@material/web": "2.5.0",
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0",
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.1"
+  }
+}

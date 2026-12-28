@@ -10,12 +10,14 @@ from Bro Ads, which loads them over the internet.**
 The app saves your settings and progress on your device, such as which icon is
 equipped, whether music is turned on, and counts of the ads you have watched. We never receive it. If you have
 Android backup turned on, Android may include it in your own device backup.
-Uninstalling the app removes it from your device.
+Uninstalling the app removes it from your device. The Windows app works the same
+way and keeps this in your Windows user folder.
 
 ## Ads
 
 The app shows full-screen ads from Bro Ads between some games, and ads you can
-choose to watch in the shop to unlock icons or in the settings. All of them promote Bro app.
+choose to watch in the shop to unlock icons or in the settings. They promote Bro app and Hi, and can lead to downloads from
+those websites.
 
 According to Bro Ads, it sets no cookies, doesn't read your advertising ID and
 keeps no record of who saw or clicked an ad. It saves the last ad's ID on your
@@ -26,12 +28,12 @@ button opens a website in your browser, which has its own policies.
 ## Internet and permissions
 
 The app uses internet access to load ads, and asks for no other permission. It
-has no accounts.
+has no accounts. The Windows app also uses the internet only to load ads.
 
 ## Sharing your score
 
 After a game, the app opens Android's share menu with a message containing your
-score. Nothing is sent unless you choose an app and send it. Whatever you share
+score. On Windows, the Share button copies that message instead. Nothing is sent unless you choose an app and send it. Whatever you share
 is then covered by that app's own privacy policy.
 
 ## Downloads and links
