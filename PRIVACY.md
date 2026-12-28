@@ -48,5 +48,5 @@ If the app's data practices change, this policy will be updated and the date abo
 
 ## Contact
 
-Questions? [Open an issue](https://github.com/dqfc/coinface/issues). Issues are
-public, so please don't include personal information.
+Questions? [Open an issue](https://github.com/dqfc/coinface/issues) on the app's GitHub page.
+Issues are public, so please don't include personal information.

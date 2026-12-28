@@ -11,8 +11,8 @@ android {
         applicationId = "com.coinface.app"
         minSdk = 24
         targetSdk = 35
-        versionCode = 11
-        versionName = "0.1.0"
+        versionCode = 12
+        versionName = "0.1.1"
     }
 
     // Set by the GitHub Actions build from repository secrets.
