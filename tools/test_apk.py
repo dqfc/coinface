@@ -102,7 +102,7 @@ def start_emulator(headless):
     print("Starting the emulator. The first start can take several minutes...")
     OUT.mkdir(parents=True, exist_ok=True)
     command = [str(EMULATOR), "-avd", AVD, "-no-boot-anim", "-no-metrics"]
-    # The real graphics chip: with software graphics, ads are too slow to open and time out.
+    # The real graphics chip: software graphics are too slow for ads.
     command += ["-no-window"] if headless else ["-gpu", "host"]
     with open(OUT / "emulator.log", "w") as log:
         process = subprocess.Popen(command, stdout=log, stderr=log, stdin=subprocess.DEVNULL, start_new_session=True)
@@ -299,23 +299,18 @@ def check_ad():
     """Opens a shop ad. Counting it needs a person to watch it, so that part is left to you."""
     press("shopButton")
     on(".ShopActivity")
-    opened = False
-    end = time.time() + 90
-    while not opened and time.time() < end:
-        offers = [n for n in nodes() if n[0] == "iconButton" and re.search(r"\d+/\d+", n[1])]
-        if not offers:
-            report("Shop ad opens", False, "every visible icon is already unlocked")
-            return
-        if offers[0][2]:
-            tap(*offers[0][3:])
-            opened = bool(wait_for(lambda: "Started showing ad" in
-                                   adb("logcat", "-d", "-s", "UnityAds:I", check=False), 15))
-        else:
-            time.sleep(2)  # still loading
-    problems = [l.split("Ads", 1)[1].lstrip(" :") for l in app_log().splitlines() if re.search(r"\bAds\b.*(Init|load|Show) failed", l)]
-    report("Shop ad opens", opened, problems[-1] if problems else "no ad started within 90 seconds")
+    offer = next((n for n in nodes() if n[0] == "iconButton" and re.search(r"\d+/\d+", n[1])), None)
+    if not offer:
+        report("Shop ad opens", False, "every visible icon is already unlocked")
+        return
+    tap(*offer[3:])
+    opened = on("AdActivity")
+    # The ad closes itself after 12 seconds if it can't play.
+    failed = opened and wait_for(lambda: "Show failed" in app_log(), 14)
+    opened = opened and not failed
+    problems = [l.split("Show failed: ")[1] for l in app_log().splitlines() if "Show failed: " in l]
+    report("Shop ad opens", opened, problems[-1] if problems else "the ad screen did not open")
     if opened:
-        time.sleep(2)
         picture("7-ad")
     # Close the app rather than tapping around inside an ad.
     shell(f"am force-stop {APP}")

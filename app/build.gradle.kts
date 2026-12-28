@@ -9,10 +9,10 @@ android {
 
     defaultConfig {
         applicationId = "com.coinface.app"
-        minSdk = 21
+        minSdk = 24
         targetSdk = 35
-        versionCode = 3
-        versionName = "0.0.3"
+        versionCode = 4
+        versionName = "0.0.4"
     }
 
     // Set by the GitHub Actions build from repository secrets.
@@ -43,8 +43,4 @@ android {
     kotlinOptions {
         jvmTarget = "17"
     }
-}
-
-dependencies {
-    implementation("com.unity3d.ads:unity-ads:4.22.0")
 }

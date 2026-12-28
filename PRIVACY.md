@@ -3,7 +3,7 @@
 Last updated: 28 December 2026
 
 **We don't run any servers or collect data about you ourselves. The app shows ads
-from Unity Ads, and Unity collects some data to provide them.**
+from Bro Ads, which loads them over the internet.**
 
 ## What the app stores
 
@@ -14,32 +14,19 @@ Uninstalling the app removes it from your device.
 
 ## Ads
 
-The app uses Unity Ads to show full-screen ads between some games, and ads you
-can choose to watch in the shop to unlock icons. Unity Ads starts when you open
-the flying game or the shop. According to Unity, it may collect and
-share:
+The app shows full-screen ads from Bro Ads between some games, and ads you can
+choose to watch in the shop to unlock icons. All of them promote Bro app.
 
-- approximate location
-- device or other identifiers
-- purchase history
-- how you interact with the app and its ads
-- diagnostics, such as crash and performance data
-
-Unity uses this for advertising, analytics, fraud prevention and keeping its
-service working. We ask Unity to show only non-personalized ads to everyone, and
-the app doesn't request access to your Android advertising ID.
-
-Unity handles this data under its own
-[privacy policy](https://unity.com/legal/game-player-and-app-user-privacy-policy),
-which also explains how to ask for your data or have it deleted. Ads may link to
-other apps and websites with their own policies.
+According to Bro Ads, it sets no cookies, doesn't read your advertising ID and
+keeps no record of who saw or clicked an ad. It saves the last ad's ID on your
+device, only to avoid showing the same one twice in a row. Ads are delivered
+through Cloudflare, which handles your IP address to do that. Tapping an ad's
+button opens a website in your browser, which has its own policies.
 
 ## Internet and permissions
 
-The app uses internet access and network status to load ads. Unity's software may
-add other minor permissions that Android grants automatically. The app never asks
-for your precise location, contacts, camera, microphone or files. It has no
-accounts.
+The app uses internet access to load ads, and asks for no other permission. It
+has no accounts.
 
 ## Sharing your score
 

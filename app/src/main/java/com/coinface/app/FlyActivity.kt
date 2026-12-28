@@ -14,7 +14,6 @@ class FlyActivity : Activity() {
         setContentView(R.layout.activity_fly)
 
         flyView = findViewById(R.id.flyView)
-        Ads.prepareInterstitial(this)
         flyView.onCrash = { score ->
             pendingScore = score
             Ads.onCrash(this) { showScore() }
