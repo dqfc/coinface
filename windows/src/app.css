@@ -88,6 +88,12 @@ header .back { position: relative; inset: auto; flex: none; }
 .settings section { display: flex; flex-direction: column; gap: 16px; max-width: 480px; margin: 24px auto; padding: 0 16px; }
 .row { display: flex; align-items: center; justify-content: space-between; padding: 16px 24px; border-radius: 12px; background: var(--md-sys-color-surface-container); }
 
+/* Privacy policy */
+.privacy article { max-width: 720px; margin: auto; padding: 8px 24px 32px; user-select: text; }
+.privacy h2 { margin: 24px 0 8px; font-size: 20px; font-weight: 500; line-height: 28px; }
+.privacy .title { margin-top: 0; font-size: 24px; line-height: 32px; }
+.privacy p { margin-bottom: 12px; }
+
 /* Games */
 .fly, .badog, .coin { overflow: hidden !important; }
 .fly canvas { display: block; width: 100%; height: 100%; touch-action: none; }

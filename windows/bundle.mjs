@@ -20,5 +20,5 @@ await build({
   format: 'esm',
   minify: true,
   legalComments: 'linked',
-  loader: { '.woff2': 'file', '.woff': 'empty' },
+  loader: { '.woff2': 'file', '.woff': 'empty', '.md': 'text' },
 });

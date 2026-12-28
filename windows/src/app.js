@@ -4,12 +4,12 @@ import '@material/web/button/text-button.js';
 import '@material/web/progress/linear-progress.js';
 import '@material/web/switch/switch.js';
 import './app.css';
+import policy from '../../PRIVACY.md';
 import { afterCrash, adActive, showAd } from './ads.js';
 import { Game } from './game.js';
 import * as music from './music.js';
 import * as store from './store.js';
 
-const PRIVACY_URL = 'https://github.com/dqfc/coinface/blob/main/PRIVACY.md';
 const screen = document.getElementById('screen');
 const snackbar = document.getElementById('snackbar');
 
@@ -65,7 +65,7 @@ function menu() {
     button('filled-tonal', 'Badog', badog),
     button('filled-tonal', 'Shop', shop),
     button('filled-tonal', 'Settings', settings),
-    button('text', 'Privacy policy', () => window.open(PRIVACY_URL)),
+    button('text', 'Privacy policy', privacy),
     button('filled-tonal', 'COIN', coin),
   );
 }
@@ -113,6 +113,18 @@ function shop() {
 
   refresh();
   show('shop', { parent: menu }, topBar('Shop'), list);
+}
+
+/** Shows PRIVACY.md. Its links become plain text, because the app must not link to GitHub. */
+function privacy() {
+  const blocks = policy.replaceAll('\r', '').trim().split(/\n{2,}/).map((block) => {
+    const text = block.replaceAll('\n', ' ').replace(/\[(.+?)]\(.+?\)/g, '$1');
+    if (text.startsWith('## ')) return el('h2', {}, text.slice(3));
+    if (text.startsWith('# ')) return el('h2', { className: 'title' }, text.slice(2));
+    // Every second piece was between ** marks.
+    return el('p', {}, ...text.split('**').map((piece, i) => (i % 2 ? el('b', {}, piece) : piece)));
+  });
+  show('privacy', { parent: menu }, topBar('Privacy policy'), el('article', {}, ...blocks));
 }
 
 function settings() {

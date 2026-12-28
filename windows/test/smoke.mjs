@@ -48,11 +48,16 @@ try {
     await picture('menu');
     for (const name of ['Badog', 'Shop', 'Settings', 'Privacy policy', 'COIN']) assert.ok(await button(name).isVisible(), name);
   });
-  await step('privacy policy opens in the browser', async () => {
+  await step('privacy policy opens in the app, without links', async () => {
     await button('Privacy policy').click();
-    await page.waitForTimeout(300);
-    assert.deepEqual(await app.evaluate(() => globalThis.opened), ['https://github.com/dqfc/coinface/blob/main/PRIVACY.md']);
-    assert.equal(app.windows().length, 1);
+    const text = await page.locator('.privacy article').innerText();
+    assert.match(text, /^Privacy Policy for Mr\.CoinFace App/);
+    assert.match(text, /don't include personal information\.$/);
+    assert.doesNotMatch(text, /http|\*\*|\]\(|#/);
+    assert.equal(await page.locator('.privacy a').count(), 0);
+    assert.deepEqual(await app.evaluate(() => globalThis.opened), []);
+    await picture('privacy');
+    await button('Back').click();
   });
   await step('badog face jumps', async () => {
     await button('Badog').click();
