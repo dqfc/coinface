@@ -5,15 +5,16 @@ import android.content.Context
 /** The player icons, cheapest first. [price] is the number of ads to watch. Names are saved, so don't rename. */
 enum class Icon(val label: Int, val rarity: Int, val color: Int, val image: Int, val price: Int) {
     COIN(R.string.icon_coin, R.string.rarity_starter, 0xFF616161.toInt(), R.drawable.coinface, 0),
-    DOOR(R.string.icon_door, R.string.rarity_common, 0xFF6D4C41.toInt(), R.drawable.doorface, 2),
-    BRICK(R.string.icon_brick, R.string.rarity_uncommon, 0xFF2E7D32.toInt(), R.drawable.brickface, 3),
-    APPLE(R.string.icon_apple, R.string.rarity_rare, 0xFF1565C0.toInt(), R.drawable.appleface, 4),
-    HAIR(R.string.icon_hair, R.string.rarity_super_rare, 0xFF00838F.toInt(), R.drawable.hairface, 5),
-    BOOK(R.string.icon_book, R.string.rarity_epic, 0xFF7B1FA2.toInt(), R.drawable.bookface, 6),
-    BELARUS(R.string.icon_belarus, R.string.rarity_super_epic, 0xFFAD1457.toInt(), R.drawable.belarus, 7),
-    PHONE(R.string.icon_phone, R.string.rarity_legendary, 0xFFBF5000.toInt(), R.drawable.phone, 8),
-    DOLLAR(R.string.icon_dollar, R.string.rarity_exotic, 0xFF33691E.toInt(), R.drawable.dollarface, 9),
-    FOENEM(R.string.icon_foenem, R.string.rarity_mythic, 0xFFC62828.toInt(), R.drawable.foenemface, 10)
+    DOOR(R.string.icon_door, R.string.rarity_common, 0xFF6D4C41.toInt(), R.drawable.doorface, 1),
+    BRICK(R.string.icon_brick, R.string.rarity_uncommon, 0xFF2E7D32.toInt(), R.drawable.brickface, 2),
+    APPLE(R.string.icon_apple, R.string.rarity_rare, 0xFF1565C0.toInt(), R.drawable.appleface, 3),
+    HAIR(R.string.icon_hair, R.string.rarity_super_rare, 0xFF00838F.toInt(), R.drawable.hairface, 4),
+    BOOK(R.string.icon_book, R.string.rarity_epic, 0xFF7B1FA2.toInt(), R.drawable.bookface, 5),
+    BELARUS(R.string.icon_belarus, R.string.rarity_super_epic, 0xFFAD1457.toInt(), R.drawable.belarus, 6),
+    PHONE(R.string.icon_phone, R.string.rarity_legendary, 0xFFBF5000.toInt(), R.drawable.phone, 7),
+    DOLLAR(R.string.icon_dollar, R.string.rarity_exotic, 0xFF33691E.toInt(), R.drawable.dollarface, 8),
+    FOENEM(R.string.icon_foenem, R.string.rarity_mythic, 0xFFC62828.toInt(), R.drawable.foenemface, 9),
+    CRAIG(R.string.icon_craig, R.string.rarity_godly, 0xFF6A1B9A.toInt(), R.drawable.craigface, 10)
 }
 
 /** Remembers which icons are unlocked and which one is equipped. */
