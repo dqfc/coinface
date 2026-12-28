@@ -10,6 +10,7 @@ class SettingsActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_settings)
+        findViewById<Button>(R.id.backButton).setOnClickListener { finish() }
 
         findViewById<Button>(R.id.musicButton).setOnClickListener {
             Music.setEnabled(this, !Music.isEnabled(this))

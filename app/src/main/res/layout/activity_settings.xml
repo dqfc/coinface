@@ -41,4 +41,12 @@
     </LinearLayout>
 
     <include layout="@layout/coins" />
+
+    <Button
+        android:id="@+id/backButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|end"
+        android:layout_margin="8dp"
+        android:text="@string/back" />
 </FrameLayout>

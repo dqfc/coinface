@@ -11,7 +11,7 @@
         android:layout_width="32dp"
         android:layout_height="32dp"
         android:importantForAccessibility="no"
-        android:src="@drawable/coinface" />
+        android:src="@drawable/coin" />
 
     <TextView
         android:id="@+id/coinCount"
