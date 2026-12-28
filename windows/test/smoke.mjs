@@ -103,8 +103,11 @@ try {
   });
   await step('flying game, and an ad after the 4th crash', async () => {
     for (let round = 1; round <= 4; round++) {
-      await button('Play').click();
-      await page.keyboard.press('Space');
+      // Flaps in the same instant the game opens, which must not get lost.
+      await button('Play').evaluate((play) => {
+        play.click();
+        dispatchEvent(new KeyboardEvent('keydown', { code: 'Space' }));
+      });
       await page.waitForTimeout(350);
       if (round === 1) await picture('fly');
       if (round === 4) await closeAd();

@@ -200,13 +200,15 @@ function fly() {
   };
   const onBlur = () => { paused = true; };
   const onFocus = () => { paused = false; };
-  const sizes = new ResizeObserver(() => {
+  const fit = () => {
+    if (game.width === canvas.clientWidth && game.height === canvas.clientHeight) return;
     const scale = devicePixelRatio;
     canvas.width = Math.round(canvas.clientWidth * scale);
     canvas.height = Math.round(canvas.clientHeight * scale);
     draw.setTransform(scale, 0, 0, scale, 0, 0);
     game.resize(canvas.clientWidth, canvas.clientHeight);
-  });
+  };
+  const sizes = new ResizeObserver(fit);
 
   function stop() {
     cancelAnimationFrame(frame);
@@ -221,6 +223,7 @@ function fly() {
   addEventListener('blur', onBlur);
   addEventListener('focus', onFocus);
   show('fly', { parent: menu, sound: 'game', onLeave: stop }, canvas, backButton());
+  fit(); // now, because fitting later would restart the game and lose a quick first flap
   sizes.observe(canvas);
   frame = requestAnimationFrame(tick);
 }
