@@ -3,7 +3,34 @@
     <string name="play">Play</string>
     <string name="badog">Badog</string>
     <string name="back">Back</string>
-    <string name="door_face">Mr.DoorFace</string>
+    <string name="shop">Shop</string>
+    <string name="equip">Equip</string>
+    <string name="equipped">Equipped</string>
+    <string name="watch_ad">Watch ad %1$d/%2$d</string>
+    <string name="ad_not_ready">No ad is ready yet. Try again in a moment.</string>
+    <string name="unlocked">%1$s unlocked!</string>
+    <string name="icon_coin">Mr.CoinFace</string>
+    <string name="icon_door">Mr.DoorFace</string>
+    <string name="icon_brick">Mr.BrickFace</string>
+    <string name="icon_apple">Mr.AppleFace</string>
+    <string name="icon_hair">Mr.HairFace</string>
+    <string name="icon_book">Mr.BookFace</string>
+    <string name="icon_belarus">Belarus</string>
+    <string name="icon_phone">Mr.Phone</string>
+    <string name="icon_dollar">Mr.DollarFace</string>
+    <string name="icon_foenem">Mr.FoenemFace</string>
+    <string name="rarity_starter">Starter</string>
+    <string name="rarity_common">Common</string>
+    <string name="rarity_uncommon">Uncommon</string>
+    <string name="rarity_rare">Rare</string>
+    <string name="rarity_super_rare">Super rare</string>
+    <string name="rarity_epic">Epic</string>
+    <string name="rarity_super_epic">Super epic</string>
+    <string name="rarity_legendary">Legendary</string>
+    <string name="rarity_exotic">Exotic</string>
+    <string name="rarity_mythic">Mythic</string>
     <string name="share">Share</string>
     <string name="share_text">I just scored %1$d on the Mr.CoinFace App. #BadogTime #MrCoinFace #WhatsApp</string>
+    <string name="privacy_policy">Privacy policy</string>
+    <string name="privacy_policy_url" translatable="false">https://github.com/dqfc/coinface/blob/main/PRIVACY.md</string>
 </resources>

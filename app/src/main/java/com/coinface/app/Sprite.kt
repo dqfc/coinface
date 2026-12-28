@@ -2,18 +2,49 @@ package com.coinface.app
 
 import android.content.Context
 
+/** The player icons, cheapest first. [price] is the number of ads to watch. Names are saved, so don't rename. */
+enum class Icon(val label: Int, val rarity: Int, val color: Int, val image: Int, val price: Int) {
+    COIN(R.string.icon_coin, R.string.rarity_starter, 0xFF616161.toInt(), R.drawable.coinface, 0),
+    DOOR(R.string.icon_door, R.string.rarity_common, 0xFF6D4C41.toInt(), R.drawable.doorface, 2),
+    BRICK(R.string.icon_brick, R.string.rarity_uncommon, 0xFF2E7D32.toInt(), R.drawable.brickface, 3),
+    APPLE(R.string.icon_apple, R.string.rarity_rare, 0xFF1565C0.toInt(), R.drawable.appleface, 4),
+    HAIR(R.string.icon_hair, R.string.rarity_super_rare, 0xFF00838F.toInt(), R.drawable.hairface, 5),
+    BOOK(R.string.icon_book, R.string.rarity_epic, 0xFF7B1FA2.toInt(), R.drawable.bookface, 6),
+    BELARUS(R.string.icon_belarus, R.string.rarity_super_epic, 0xFFAD1457.toInt(), R.drawable.belarus, 7),
+    PHONE(R.string.icon_phone, R.string.rarity_legendary, 0xFFBF5000.toInt(), R.drawable.phone, 8),
+    DOLLAR(R.string.icon_dollar, R.string.rarity_exotic, 0xFF33691E.toInt(), R.drawable.dollarface, 9),
+    FOENEM(R.string.icon_foenem, R.string.rarity_mythic, 0xFFC62828.toInt(), R.drawable.foenemface, 10)
+}
+
+/** Remembers which icons are unlocked and which one is equipped. */
 object Sprite {
     private const val PREFS = "settings"
-    private const val KEY_DOOR_FACE = "door_face"
+    private const val KEY_EQUIPPED = "icon"
+    private const val KEY_ADS = "ads_"
 
-    fun isDoorFace(context: Context): Boolean =
-        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY_DOOR_FACE, false)
+    private fun prefs(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
-    fun setDoorFace(context: Context, enabled: Boolean) {
-        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-            .edit().putBoolean(KEY_DOOR_FACE, enabled).apply()
+    fun adsWatched(context: Context, icon: Icon): Int = prefs(context).getInt(KEY_ADS + icon.name, 0)
+
+    fun isUnlocked(context: Context, icon: Icon): Boolean = adsWatched(context, icon) >= icon.price
+
+    /** Counts one ad towards [icon] and equips it once it is paid for. Returns true if that unlocked it. */
+    fun addAd(context: Context, icon: Icon): Boolean {
+        if (isUnlocked(context, icon)) return false
+        prefs(context).edit().putInt(KEY_ADS + icon.name, adsWatched(context, icon) + 1).apply()
+        if (!isUnlocked(context, icon)) return false
+        equip(context, icon)
+        return true
     }
 
-    fun drawable(context: Context): Int =
-        if (isDoorFace(context)) R.drawable.doorface else R.drawable.coinface
+    fun equip(context: Context, icon: Icon) {
+        prefs(context).edit().putString(KEY_EQUIPPED, icon.name).apply()
+    }
+
+    fun equipped(context: Context): Icon {
+        val name = prefs(context).getString(KEY_EQUIPPED, null)
+        return Icon.entries.find { it.name == name && isUnlocked(context, it) } ?: Icon.COIN
+    }
+
+    fun drawable(context: Context): Int = equipped(context).image
 }

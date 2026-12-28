@@ -21,6 +21,7 @@ class FlyView @JvmOverloads constructor(
     var onCrash: ((Int) -> Unit)? = null
 
     private val face: Bitmap = BitmapFactory.decodeResource(resources, Sprite.drawable(context))
+        .apply { setHasMipMap(true) } // drawn much smaller than its real size
     private val pipe: Bitmap = BitmapFactory.decodeResource(resources, R.drawable.pipe)
 
     private val bitmapPaint = Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG)

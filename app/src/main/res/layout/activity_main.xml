@@ -31,13 +31,20 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:text="@string/badog" />
-    </LinearLayout>
 
-    <CheckBox
-        android:id="@+id/doorFaceCheck"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="bottom|center_horizontal"
-        android:layout_marginBottom="24dp"
-        android:text="@string/door_face" />
+        <Button
+            android:id="@+id/shopButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/shop" />
+
+        <Button
+            android:id="@+id/privacyButton"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/privacy_policy" />
+    </LinearLayout>
 </FrameLayout>
