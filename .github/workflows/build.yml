@@ -62,3 +62,4 @@ jobs:
         with:
           name: ${{ github.ref_name }}
           files: MrCoinFace.apk
+          body_path: app/src/main/assets/CREDITS.md
