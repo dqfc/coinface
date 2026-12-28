@@ -3,23 +3,23 @@ package com.coinface.app
 import android.content.Context
 
 /** The player icons, cheapest first. [price] is the number of ads to watch. Names are saved, so don't rename. */
-enum class Icon(val label: Int, val image: Int, val price: Int, val rarity: Int? = null) {
-    COIN(R.string.icon_coin, R.drawable.coinface, 0),
-    DOOR(R.string.icon_door, R.drawable.doorface, 1),
-    BRICK(R.string.icon_brick, R.drawable.brickface, 2),
-    APPLE(R.string.icon_apple, R.drawable.appleface, 3),
-    HAIR(R.string.icon_hair, R.drawable.hairface, 4),
-    BOOK(R.string.icon_book, R.drawable.bookface, 5),
-    BELARUS(R.string.icon_belarus, R.drawable.belarus, 6),
-    PHONE(R.string.icon_phone, R.drawable.phone, 7),
-    DOLLAR(R.string.icon_dollar, R.drawable.dollarface, 8),
-    FOENEM(R.string.icon_foenem, R.drawable.foenemface, 9),
-    CRAIG(R.string.icon_craig, R.drawable.craigface, 10, R.string.rarity_codly),
-    CHATGPT(R.string.icon_chatgpt, R.drawable.chatgptattempt, 11),
-    GOODLUCK(R.string.icon_goodluck, R.drawable.goodluckjonathan, 12),
-    BADOG(R.string.icon_badog, R.drawable.mrbadog, 13),
-    MICHAEL(R.string.icon_michael, R.drawable.michael, 14),
-    SHELL(R.string.icon_shell, R.drawable.shellface, 15)
+enum class Icon(val label: Int, val rarity: Int, val color: Int, val image: Int, val price: Int) {
+    COIN(R.string.icon_coin, R.string.rarity_starter, 0xFF616161.toInt(), R.drawable.coinface, 0),
+    DOOR(R.string.icon_door, R.string.rarity_common, 0xFF6D4C41.toInt(), R.drawable.doorface, 1),
+    BRICK(R.string.icon_brick, R.string.rarity_uncommon, 0xFF2E7D32.toInt(), R.drawable.brickface, 2),
+    APPLE(R.string.icon_apple, R.string.rarity_rare, 0xFF1565C0.toInt(), R.drawable.appleface, 3),
+    HAIR(R.string.icon_hair, R.string.rarity_super_rare, 0xFF00838F.toInt(), R.drawable.hairface, 4),
+    BOOK(R.string.icon_book, R.string.rarity_epic, 0xFF7B1FA2.toInt(), R.drawable.bookface, 5),
+    BELARUS(R.string.icon_belarus, R.string.rarity_super_epic, 0xFFAD1457.toInt(), R.drawable.belarus, 6),
+    PHONE(R.string.icon_phone, R.string.rarity_legendary, 0xFFBF5000.toInt(), R.drawable.phone, 7),
+    DOLLAR(R.string.icon_dollar, R.string.rarity_exotic, 0xFF33691E.toInt(), R.drawable.dollarface, 8),
+    FOENEM(R.string.icon_foenem, R.string.rarity_mythic, 0xFFC62828.toInt(), R.drawable.foenemface, 9),
+    CRAIG(R.string.icon_craig, R.string.rarity_godly, 0xFF6A1B9A.toInt(), R.drawable.craigface, 10),
+    CHATGPT(R.string.icon_chatgpt, R.string.rarity_celestial, 0xFF0277BD.toInt(), R.drawable.chatgptattempt, 11),
+    GOODLUCK(R.string.icon_goodluck, R.string.rarity_cosmic, 0xFF283593.toInt(), R.drawable.goodluckjonathan, 12),
+    BADOG(R.string.icon_badog, R.string.rarity_eternal, 0xFF00695C.toInt(), R.drawable.mrbadog, 13),
+    MICHAEL(R.string.icon_michael, R.string.rarity_secret, 0xFF8D6E00.toInt(), R.drawable.michael, 14),
+    SHELL(R.string.icon_shell, R.string.rarity_impossible, 0xFFB71C1C.toInt(), R.drawable.shellface, 15)
 }
 
 /** Remembers which icons are unlocked and which one is equipped. */

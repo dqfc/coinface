@@ -22,11 +22,9 @@ class ShopActivity : Activity() {
             val row = layoutInflater.inflate(R.layout.item_icon, list, false)
             row.findViewById<ImageView>(R.id.iconImage).setImageResource(icon.image)
             row.findViewById<TextView>(R.id.iconName).setText(icon.label)
-            if (icon.rarity != null) {
-                row.findViewById<TextView>(R.id.iconRarity).apply {
-                    setText(icon.rarity)
-                    visibility = View.VISIBLE
-                }
+            row.findViewById<TextView>(R.id.iconRarity).apply {
+                setText(icon.rarity)
+                setTextColor(icon.color)
             }
             row.findViewById<Button>(R.id.iconButton).setOnClickListener { onTap(icon) }
             list.addView(row)
