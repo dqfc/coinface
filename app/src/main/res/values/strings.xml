@@ -41,5 +41,4 @@
     <string name="share">Share</string>
     <string name="share_text">I just scored %1$d on the Mr.CoinFace App. #BadogTime #MrCoinFace #WhatsApp</string>
     <string name="privacy_policy">Privacy policy</string>
-    <string name="privacy_policy_url" translatable="false">https://github.com/dqfc/coinface/blob/main/PRIVACY.md</string>
 </resources>

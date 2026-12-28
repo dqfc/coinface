@@ -11,8 +11,8 @@ android {
         applicationId = "com.coinface.app"
         minSdk = 24
         targetSdk = 35
-        versionCode = 10
-        versionName = "0.0.10"
+        versionCode = 11
+        versionName = "0.1.0"
     }
 
     // Set by the GitHub Actions build from repository secrets.
@@ -29,6 +29,9 @@ android {
         }
     }
 
+    // The in-app privacy policy is the same file that GitHub shows.
+    sourceSets["main"].assets.srcDir(layout.buildDirectory.dir("privacy"))
+
     buildTypes {
         release {
             signingConfig = signingConfigs.findByName("release")
@@ -44,3 +47,9 @@ android {
         jvmTarget = "17"
     }
 }
+
+val copyPrivacyPolicy by tasks.registering(Copy::class) {
+    from(rootProject.file("PRIVACY.md"))
+    into(layout.buildDirectory.dir("privacy"))
+}
+tasks.named("preBuild") { dependsOn(copyPrivacyPolicy) }

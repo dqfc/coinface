@@ -9,6 +9,22 @@ permissions:
   contents: write
 
 jobs:
+  # The Windows app has its own version, in windows/package.json. A release includes it only if that matches the tag.
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      windows: ${{ steps.check.outputs.windows }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: check
+        run: |
+          version=$(jq -r .version windows/package.json)
+          if [ "$GITHUB_REF_TYPE" != tag ] || [ "$GITHUB_REF_NAME" = "$version" ]; then
+            echo "windows=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "windows=false" >> "$GITHUB_OUTPUT"
+          fi
+
   build:
     runs-on: ubuntu-latest
     steps:
@@ -57,6 +73,8 @@ jobs:
           path: MrCoinFace.apk
 
   windows:
+    needs: plan
+    if: needs.plan.outputs.windows == 'true'
     runs-on: windows-latest
     defaults:
       run:
@@ -73,13 +91,7 @@ jobs:
       - run: npm ci
       - run: npm test
 
-      # Both apps share the version number in app/build.gradle.kts.
-      - name: Build installer
-        shell: bash
-        run: |
-          version=$(sed -n 's/.*versionName = "\(.*\)"/\1/p' ../app/build.gradle.kts)
-          npm version "$version" --no-git-tag-version --allow-same-version
-          npm run installer
+      - run: npm run installer
 
       - name: Install, test and uninstall
         shell: pwsh
@@ -108,21 +120,22 @@ jobs:
           path: windows/out/Mr.CoinFace App Installer.exe
           if-no-files-found: error
 
-  # Only once both apps are built, so a release never has just one of them.
+  # Waits for every app in this release, so a failed build never leaves half a release.
   release:
-    if: startsWith(github.ref, 'refs/tags/')
-    needs: [build, windows]
+    if: >-
+      !cancelled() && startsWith(github.ref, 'refs/tags/') && needs.plan.result == 'success' && needs.build.result == 'success' &&
+      (needs.windows.result == 'success' || (needs.windows.result == 'skipped' && needs.plan.outputs.windows == 'false'))
+    needs: [plan, build, windows]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
         with:
           pattern: MrCoinFace-*
+          path: release
           merge-multiple: true
 
       - uses: softprops/action-gh-release@v2
         with:
           name: ${{ github.ref_name }}
           fail_on_unmatched_files: true
-          files: |
-            MrCoinFace.apk
-            Mr.CoinFace App Installer.exe
+          files: release/*

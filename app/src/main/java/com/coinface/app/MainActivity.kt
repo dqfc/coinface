@@ -1,12 +1,9 @@
 package com.coinface.app
 
 import android.app.Activity
-import android.content.ActivityNotFoundException
 import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
 import android.widget.Button
-import android.widget.Toast
 
 class MainActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -25,7 +22,9 @@ class MainActivity : Activity() {
         findViewById<Button>(R.id.settingsButton).setOnClickListener {
             startActivity(Intent(this, SettingsActivity::class.java))
         }
-        findViewById<Button>(R.id.privacyButton).setOnClickListener { openPrivacyPolicy() }
+        findViewById<Button>(R.id.privacyButton).setOnClickListener {
+            startActivity(Intent(this, PrivacyActivity::class.java))
+        }
         findViewById<Button>(R.id.coinButton).setOnClickListener {
             startActivity(Intent(this, CoinActivity::class.java))
         }
@@ -40,14 +39,5 @@ class MainActivity : Activity() {
     override fun onPause() {
         Music.stop()
         super.onPause()
-    }
-
-    private fun openPrivacyPolicy() {
-        val url = getString(R.string.privacy_policy_url)
-        try {
-            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
-        } catch (e: ActivityNotFoundException) {
-            Toast.makeText(this, url, Toast.LENGTH_LONG).show()
-        }
     }
 }

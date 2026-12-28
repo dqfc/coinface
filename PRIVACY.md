@@ -38,8 +38,8 @@ is then covered by that app's own privacy policy.
 
 ## Downloads and links
 
-The app is distributed through GitHub, and this policy is hosted there. When you
-download the app or open this page, GitHub handles your data under its own
+The app is distributed through GitHub, and this policy is also hosted there. When you
+download the app or open a page there, GitHub handles your data under its own
 [privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 
 ## Changes
