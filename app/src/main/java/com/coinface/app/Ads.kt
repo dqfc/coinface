@@ -29,6 +29,7 @@ object Ads {
     private const val INTERSTITIAL = "BP_Interstitial_Android"
     private const val REWARDED = "BP_Rewarded_Android"
     private const val CRASHES_PER_AD = 4
+    private const val RETRY_MS = 10_000L
     private const val TAG = "Ads"
 
     private val main = Handler(Looper.getMainLooper())
@@ -41,6 +42,11 @@ object Ads {
     private var interstitial: InterstitialAd? = null
     private var rewarded: RewardedAd? = null
     private var crashes = 0
+
+    val isRewardedReady: Boolean get() = rewarded != null
+
+    /** Set while the shop is open. Runs when a rewarded ad becomes ready or stops being ready. */
+    var onRewardedChanged: (() -> Unit)? = null
 
     /** Fetches a full-screen ad if none is ready. */
     fun prepareInterstitial(context: Context) {
@@ -56,7 +62,7 @@ object Ads {
 
     private fun prepare(context: Context) {
         if (initialized) {
-            load()
+            load(context.applicationContext)
             return
         }
         if (initializing) return
@@ -73,9 +79,10 @@ object Ads {
                 if (error == null) {
                     initialized = true
                     applyPrivacy()
-                    load()
+                    load(context.applicationContext)
                 } else {
                     Log.w(TAG, "Init failed: ${error.code} ${error.message}")
+                    retryRewarded(context.applicationContext)
                 }
             }
         })
@@ -113,10 +120,10 @@ object Ads {
     }
 
     /**
-     * Shows a rewarded ad and runs [onReward] once if it is watched to the end.
+     * Shows a rewarded ad and runs [onReward] once if it is watched to the end, or [onFail] if it can't play.
      * Returns false if no ad is ready, and starts fetching one.
      */
-    fun showRewarded(activity: Activity, onReward: () -> Unit): Boolean {
+    fun showRewarded(activity: Activity, onFail: () -> Unit, onReward: () -> Unit): Boolean {
         val app = activity.applicationContext
         val ready = rewarded
         if (ready == null) {
@@ -142,7 +149,10 @@ object Ads {
             }
             override fun onFailed(ad: RewardedAd, error: UnityAdsError) {
                 Log.w(TAG, "Show failed: ${error.code} ${error.message}")
-                main.post { prepareRewarded(app) }
+                main.post {
+                    prepareRewarded(app)
+                    onFail()
+                }
             }
         })
         return true
@@ -155,9 +165,14 @@ object Ads {
         UnityAds.nonBehavioral = true
     }
 
-    private fun load() {
+    private fun load(app: Context) {
         loadInterstitial()
-        loadRewarded()
+        loadRewarded(app)
+    }
+
+    /** Keeps trying for as long as the shop is open. */
+    private fun retryRewarded(app: Context) {
+        main.postDelayed({ if (onRewardedChanged != null) prepareRewarded(app) }, RETRY_MS)
     }
 
     private fun loadInterstitial() {
@@ -179,7 +194,7 @@ object Ads {
         })
     }
 
-    private fun loadRewarded() {
+    private fun loadRewarded(app: Context) {
         if (!wantRewarded || loadingRewarded || rewarded != null) return
         wantRewarded = false
         loadingRewarded = true
@@ -189,11 +204,19 @@ object Ads {
                 rewarded = loaded
                 if (loaded == null) {
                     Log.w(TAG, "Rewarded load failed: ${error?.code} ${error?.message}")
+                    retryRewarded(app)
                 } else {
                     loaded.onAdExpired = AdExpiredListener { expired ->
-                        main.post { if (rewarded === expired) rewarded = null }
+                        main.post {
+                            if (rewarded === expired) {
+                                rewarded = null
+                                onRewardedChanged?.invoke()
+                                if (onRewardedChanged != null) prepareRewarded(app)
+                            }
+                        }
                     }
                 }
+                onRewardedChanged?.invoke()
             }
         })
     }

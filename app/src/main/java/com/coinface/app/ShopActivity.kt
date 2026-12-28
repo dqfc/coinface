@@ -30,17 +30,18 @@ class ShopActivity : Activity() {
             list.addView(row)
             rows[icon] = row
         }
-
-        Ads.prepareRewarded(this)
     }
 
     override fun onResume() {
         super.onResume()
+        Ads.onRewardedChanged = { refresh() }
+        Ads.prepareRewarded(this)
         refresh()
         Music.play(this, Music.MENU)
     }
 
     override fun onPause() {
+        Ads.onRewardedChanged = null
         Music.stop()
         super.onPause()
     }
@@ -52,7 +53,8 @@ class ShopActivity : Activity() {
             return
         }
         val app = applicationContext
-        val shown = Ads.showRewarded(this) {
+        val onFail = { Toast.makeText(app, R.string.ad_failed, Toast.LENGTH_LONG).show() }
+        val shown = Ads.showRewarded(this, onFail) {
             if (Sprite.addAd(app, icon)) {
                 Toast.makeText(app, app.getString(R.string.unlocked, app.getString(icon.label)), Toast.LENGTH_SHORT).show()
             }
@@ -65,11 +67,15 @@ class ShopActivity : Activity() {
         val equipped = Sprite.equipped(this)
         for ((icon, row) in rows) {
             val button = row.findViewById<Button>(R.id.iconButton)
-            button.isEnabled = icon != equipped
+            val unlocked = Sprite.isUnlocked(this, icon)
+            button.isEnabled = icon != equipped && (unlocked || Ads.isRewardedReady)
             button.text = when {
                 icon == equipped -> getString(R.string.equipped)
-                Sprite.isUnlocked(this, icon) -> getString(R.string.equip)
-                else -> getString(R.string.watch_ad, Sprite.adsWatched(this, icon), icon.price)
+                unlocked -> getString(R.string.equip)
+                else -> getString(
+                    if (Ads.isRewardedReady) R.string.watch_ad else R.string.loading_ad,
+                    Sprite.adsWatched(this, icon), icon.price
+                )
             }
         }
     }

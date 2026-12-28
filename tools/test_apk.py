@@ -88,7 +88,7 @@ def create_avd():
     config = home / f"{AVD}.avd/config.ini"
     # A small screen and modest memory, so it runs on a low-end computer.
     settings = {"hw.lcd.width": "720", "hw.lcd.height": "1280", "hw.lcd.density": "320", "hw.ramSize": "2048",
-                "hw.cpu.ncore": "2", "hw.keyboard": "yes", "hw.gpu.enabled": "yes", "hw.gpu.mode": "auto"}
+                "hw.cpu.ncore": "2", "hw.keyboard": "yes", "hw.gpu.enabled": "yes", "hw.gpu.mode": "host"}
     kept = [l for l in config.read_text().splitlines() if l.split("=")[0].strip() not in settings]
     config.write_text("\n".join(kept + [f"{k}={v}" for k, v in settings.items()]) + "\n")
 
@@ -102,8 +102,8 @@ def start_emulator(headless):
     print("Starting the emulator. The first start can take several minutes...")
     OUT.mkdir(parents=True, exist_ok=True)
     command = [str(EMULATOR), "-avd", AVD, "-no-boot-anim", "-no-metrics"]
-    if headless:
-        command += ["-no-window"]
+    # The real graphics chip: with software graphics, ads are too slow to open and time out.
+    command += ["-no-window"] if headless else ["-gpu", "host"]
     with open(OUT / "emulator.log", "w") as log:
         process = subprocess.Popen(command, stdout=log, stderr=log, stdin=subprocess.DEVNULL, start_new_session=True)
 
@@ -300,19 +300,22 @@ def check_ad():
     press("shopButton")
     on(".ShopActivity")
     opened = False
-    for _ in range(12):
-        offer = next((n for n in nodes() if n[0] == "iconButton" and re.search(r"\d+/\d+", n[1])), None)
-        if not offer:
+    end = time.time() + 90
+    while not opened and time.time() < end:
+        offers = [n for n in nodes() if n[0] == "iconButton" and re.search(r"\d+/\d+", n[1])]
+        if not offers:
             report("Shop ad opens", False, "every visible icon is already unlocked")
             return
-        tap(*offer[3:])
-        opened = bool(wait_for(lambda: "unity3d" in screen(), 5))
-        if opened:
-            break
-    problems = [l.split("Ads", 1)[1].lstrip(" :") for l in app_log().splitlines() if re.search(r"\bAds\b.*failed", l)]
-    report("Shop ad opens", opened, problems[-1] if problems else "no ad became ready within a minute")
+        if offers[0][2]:
+            tap(*offers[0][3:])
+            opened = bool(wait_for(lambda: "Started showing ad" in
+                                   adb("logcat", "-d", "-s", "UnityAds:I", check=False), 15))
+        else:
+            time.sleep(2)  # still loading
+    problems = [l.split("Ads", 1)[1].lstrip(" :") for l in app_log().splitlines() if re.search(r"\bAds\b.*(Init|load|Show) failed", l)]
+    report("Shop ad opens", opened, problems[-1] if problems else "no ad started within 90 seconds")
     if opened:
-        time.sleep(5)
+        time.sleep(2)
         picture("7-ad")
     # Close the app rather than tapping around inside an ad.
     shell(f"am force-stop {APP}")
@@ -349,7 +352,7 @@ def main():
         old.unlink()
     shell(f"am force-stop {APP}")
     adb("logcat", "-c", check=False)
-    print("Checking:")
+    print("Checking (please don't touch the device until this is done):")
     for check in (check_menu, check_badog, check_shop, check_game, check_ad):
         check()
     log = app_log()
