@@ -38,7 +38,7 @@ class FlyActivity : Activity() {
         // Back from an ad: move on even if the ad never reported that it closed.
         showScore()
         flyView.resume()
-        if (!isFinishing) Music.play(this, Music.GAME)
+        if (!isFinishing) Music.playGame(this)
     }
 
     override fun onPause() {

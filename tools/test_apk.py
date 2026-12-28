@@ -240,8 +240,8 @@ def check_menu():
     launch()
     report("App opens", on(".MainActivity"))
     names = [node[0] for node in nodes()]
-    report("Menu has Play, Badog, Shop and Privacy policy",
-           all(b in names for b in ("playButton", "badogButton", "shopButton", "privacyButton")))
+    report("Menu has Play, Badog, Shop, Settings and Privacy policy",
+           all(b in names for b in ("playButton", "badogButton", "shopButton", "settingsButton", "privacyButton")))
     report("Menu music plays", bool(wait_for(music_playing, 5)))
     picture("1-menu")
 

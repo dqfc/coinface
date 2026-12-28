@@ -33,6 +33,14 @@
             android:exported="false" />
 
         <activity
+            android:name=".CoinActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".GameActivity"
             android:exported="false" />
 

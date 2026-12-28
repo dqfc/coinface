@@ -22,12 +22,19 @@ class MainActivity : Activity() {
         findViewById<Button>(R.id.shopButton).setOnClickListener {
             startActivity(Intent(this, ShopActivity::class.java))
         }
+        findViewById<Button>(R.id.settingsButton).setOnClickListener {
+            startActivity(Intent(this, SettingsActivity::class.java))
+        }
         findViewById<Button>(R.id.privacyButton).setOnClickListener { openPrivacyPolicy() }
+        findViewById<Button>(R.id.coinButton).setOnClickListener {
+            startActivity(Intent(this, CoinActivity::class.java))
+        }
     }
 
     override fun onResume() {
         super.onResume()
-        Music.play(this, Music.MENU)
+        Coins.showOn(this)
+        Music.playMenu(this)
     }
 
     override fun onPause() {

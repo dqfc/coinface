@@ -4,7 +4,7 @@ import android.app.Activity
 import android.util.Log
 import com.broapp.ads.BroAds
 
-/** Bro Ads: one after every few crashes, and ones the player chooses to watch in the shop. */
+/** Bro Ads: one after every few crashes, and ones the player chooses to watch. */
 object Ads {
     private const val CRASHES_PER_AD = 4
     private const val TAG = "Ads"

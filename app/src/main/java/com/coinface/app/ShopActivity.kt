@@ -35,7 +35,7 @@ class ShopActivity : Activity() {
     override fun onResume() {
         super.onResume()
         refresh()
-        Music.play(this, Music.MENU)
+        Music.playMenu(this)
     }
 
     override fun onPause() {

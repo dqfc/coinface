@@ -7,15 +7,15 @@ from Bro Ads, which loads them over the internet.**
 
 ## What the app stores
 
-The app saves your shop progress on your device: which icon is equipped and how
-many ads you have watched towards each one. We never receive it. If you have
+The app saves your settings and progress on your device, such as which icon is
+equipped, whether music is turned on, and counts of the ads you have watched. We never receive it. If you have
 Android backup turned on, Android may include it in your own device backup.
 Uninstalling the app removes it from your device.
 
 ## Ads
 
 The app shows full-screen ads from Bro Ads between some games, and ads you can
-choose to watch in the shop to unlock icons. All of them promote Bro app.
+choose to watch in the shop to unlock icons or in the settings. All of them promote Bro app.
 
 According to Bro Ads, it sets no cookies, doesn't read your advertising ID and
 keeps no record of who saw or clicked an ad. It saves the last ad's ID on your

@@ -4,6 +4,13 @@
     <string name="badog">Badog</string>
     <string name="back">Back</string>
     <string name="shop">Shop</string>
+    <string name="settings">Settings</string>
+    <string name="music_on">Music: on</string>
+    <string name="music_off">Music: off</string>
+    <string name="watch_an_ad">Watch ad</string>
+    <string name="ad">AD</string>
+    <string name="coin">COIN</string>
+    <string name="ad_unavailable">The ad couldn\'t play. Please try again.</string>
     <string name="equip">Equip</string>
     <string name="equipped">Equipped</string>
     <string name="watch_ad">Watch ad %1$d/%2$d</string>

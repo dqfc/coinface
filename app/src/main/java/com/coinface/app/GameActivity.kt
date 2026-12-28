@@ -34,7 +34,7 @@ class GameActivity : Activity() {
 
     override fun onResume() {
         super.onResume()
-        Music.play(this, Music.MENU)
+        Music.playMenu(this)
     }
 
     override fun onPause() {
