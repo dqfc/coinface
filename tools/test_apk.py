@@ -27,7 +27,7 @@ AVD = "coinface"
 IMAGE = "system-images;android-30;google_apis;x86_64"
 REPO = "dqfc/coinface"
 APP = "com.coinface.app"
-ICONS = 16
+ICONS = 11
 OUT = Path.home() / "Android/test-results"
 
 serial = None

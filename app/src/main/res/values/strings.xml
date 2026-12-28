@@ -27,11 +27,6 @@
     <string name="icon_dollar">Mr.DollarFace</string>
     <string name="icon_foenem">Mr.FoenemFace</string>
     <string name="icon_craig">Mr.CraigFace</string>
-    <string name="icon_chatgpt">ChatGPT Attempt</string>
-    <string name="icon_goodluck">Goodluck Jonathan</string>
-    <string name="icon_badog">Mr.Badog</string>
-    <string name="icon_michael">Michael</string>
-    <string name="icon_shell">Mr.ShellFace</string>
     <string name="rarity_starter">Starter</string>
     <string name="rarity_common">Common</string>
     <string name="rarity_uncommon">Uncommon</string>
@@ -43,11 +38,6 @@
     <string name="rarity_exotic">Exotic</string>
     <string name="rarity_mythic">Mythic</string>
     <string name="rarity_godly">Godly</string>
-    <string name="rarity_celestial">Celestial</string>
-    <string name="rarity_cosmic">Cosmic</string>
-    <string name="rarity_eternal">Eternal</string>
-    <string name="rarity_secret">Secret</string>
-    <string name="rarity_impossible">Impossible</string>
     <string name="share">Share</string>
     <string name="share_text">I just scored %1$d on the Mr.CoinFace App. #BadogTime #MrCoinFace #WhatsApp</string>
     <string name="privacy_policy">Privacy policy</string>
