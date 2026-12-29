@@ -34,7 +34,13 @@ html, body {
   color: var(--md-sys-color-on-surface);
   font: 400 16px/1.5 var(--md-ref-typeface-plain);
   user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-text-size-adjust: 100%;
 }
+/* Keeps clear of the notch and the home bar on iPhones. */
+body { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
 
 h1, h2, p { margin: 0; }
 h1 { font-size: 28px; font-weight: 500; line-height: 36px; }
@@ -83,6 +89,16 @@ header .back { position: relative; inset: auto; flex: none; }
 .card p { margin-bottom: 12px; font-size: 14px; font-weight: 500; line-height: 20px; }
 .card md-linear-progress { width: 100%; margin-top: 16px; }
 
+/* Two in a row on phones */
+@media (max-width: 480px) {
+  .icons { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+  .card { padding: 12px; }
+  .card md-filled-button {
+    --md-filled-button-leading-space: 16px;
+    --md-filled-button-trailing-space: 16px;
+  }
+}
+
 /* Settings */
 .settings header .coins { margin-left: auto; }
 .settings section { display: flex; flex-direction: column; gap: 16px; max-width: 480px; margin: 24px auto; padding: 0 16px; }
@@ -106,7 +122,7 @@ header .back { position: relative; inset: auto; flex: none; }
 
 #snackbar {
   position: fixed;
-  bottom: 24px;
+  bottom: calc(24px + env(safe-area-inset-bottom));
   left: 50%;
   max-width: calc(100% - 32px);
   padding: 14px 16px;
@@ -123,3 +139,4 @@ header .back { position: relative; inset: auto; flex: none; }
 #snackbar.open { opacity: 1; translate: -50% 0; }
 
 .ad { position: fixed; inset: 0; z-index: 10; width: 100%; height: 100%; border: 0; background: #000; }
+.ad { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }

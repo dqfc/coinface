@@ -2,7 +2,10 @@
 import { musicOn } from './store.js';
 
 const VOLUME = 0.5;
-const MENU_SECONDS = 10; // menu.ogg repeats exactly every 10 seconds. The file runs slightly longer.
+const MENU_SECONDS = 10; // The menu music repeats exactly every 10 seconds. The file runs slightly longer.
+
+// On iPhones: follow the silent switch, and don't stop the player's own music.
+if (navigator.audioSession) navigator.audioSession.type = 'ambient';
 
 const context = new AudioContext();
 const volume = new GainNode(context, { gain: VOLUME });
@@ -16,16 +19,16 @@ let menuOffset = 0;
 
 const tracks = ['bgm1', 'bgm2', 'bgm3'];
 let track = 0;
-const player = new Audio(`assets/${tracks[track]}.ogg`);
+const player = new Audio(`assets/${tracks[track]}.${MUSIC_TYPE}`);
 player.volume = VOLUME;
 player.addEventListener('ended', () => {
   track = (track + 1) % tracks.length;
-  player.src = `assets/${tracks[track]}.ogg`;
+  player.src = `assets/${tracks[track]}.${MUSIC_TYPE}`;
   if (wanted === 'game') player.play().catch(console.warn);
 });
 
 async function startMenu() {
-  menuSound ??= fetch('assets/menu.ogg').then((r) => r.arrayBuffer()).then((data) => context.decodeAudioData(data));
+  menuSound ??= fetch(`assets/menu.${MUSIC_TYPE}`).then((r) => r.arrayBuffer()).then((data) => context.decodeAudioData(data));
   const buffer = await menuSound;
   if (wanted !== 'menu' || menuSource) return;
   menuSource = new AudioBufferSourceNode(context, { buffer, loop: true, loopStart: 0, loopEnd: MENU_SECONDS });
@@ -48,5 +51,14 @@ export function play(kind) {
   if (next === 'menu') startMenu().catch(console.warn);
   if (next === 'game') player.play().catch(console.warn);
 }
+
+// iPhones stop all sound while the app is in the background, and during calls.
+function wake() {
+  if (document.hidden) return;
+  if (context.state !== 'running') context.resume().catch(console.warn);
+  if (wanted === 'game' && player.paused) player.play().catch(console.warn);
+}
+document.addEventListener('visibilitychange', wake);
+addEventListener('pointerup', wake);
 
 export const playing = () => ({ kind: wanted, menu: menuSource !== null, game: !player.paused });

@@ -11,7 +11,8 @@ The app saves your settings and progress on your device, such as which icon is
 equipped, whether music is turned on, and counts of the ads you have watched. We never receive it. If you have
 Android backup turned on, Android may include it in your own device backup.
 Uninstalling the app removes it from your device. The Windows app works the same
-way and keeps this in your Windows user folder.
+way and keeps this in your Windows user folder. The iPhone and iPad app does too,
+and it may be included in your own iCloud or computer backup.
 
 ## Ads
 
@@ -28,12 +29,13 @@ button opens a website in your browser, which has its own policies.
 ## Internet and permissions
 
 The app uses internet access to load ads, and asks for no other permission. It
-has no accounts. The Windows app also uses the internet only to load ads.
+has no accounts. The Windows, iPhone and iPad apps also use the internet only to load ads.
 
 ## Sharing your score
 
 After a game, the app opens Android's share menu with a message containing your
-score. On Windows, the Share button copies that message instead. Nothing is sent unless you choose an app and send it. Whatever you share
+score. On iPhone and iPad, the Share button opens the share menu. On Windows, it
+copies that message instead. Nothing is sent unless you choose an app and send it. Whatever you share
 is then covered by that app's own privacy policy.
 
 ## Downloads and links

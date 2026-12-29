@@ -1,4 +1,4 @@
-name: Build Android and Windows apps
+name: Build Android, Windows and iOS apps
 
 on:
   push:
@@ -9,21 +9,26 @@ permissions:
   contents: write
 
 jobs:
-  # The Windows app has its own version, in windows/package.json. A release includes it only if that matches the tag.
+  # The Windows and iOS apps have their own versions, in windows/package.json and ios/project.yml.
+  # A release includes each of them only if its version matches the tag.
   plan:
     runs-on: ubuntu-latest
     outputs:
       windows: ${{ steps.check.outputs.windows }}
+      ios: ${{ steps.check.outputs.ios }}
     steps:
       - uses: actions/checkout@v4
       - id: check
         run: |
-          version=$(jq -r .version windows/package.json)
-          if [ "$GITHUB_REF_TYPE" != tag ] || [ "$GITHUB_REF_NAME" = "$version" ]; then
-            echo "windows=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "windows=false" >> "$GITHUB_OUTPUT"
-          fi
+          check() {
+            if [ "$GITHUB_REF_TYPE" != tag ] || [ "$GITHUB_REF_NAME" = "$2" ]; then
+              echo "$1=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "$1=false" >> "$GITHUB_OUTPUT"
+            fi
+          }
+          check windows "$(jq -r .version windows/package.json)"
+          check ios "$(sed -n 's/^ *MARKETING_VERSION: *//p' ios/project.yml)"
 
   build:
     runs-on: ubuntu-latest
@@ -120,12 +125,72 @@ jobs:
           path: windows/out/Mr.CoinFace App Installer.exe
           if-no-files-found: error
 
+  # There is no Apple developer account, so the .ipa is unsigned. Players sign it themselves with a tool like Sideloadly.
+  ios:
+    needs: plan
+    if: needs.plan.outputs.ios == 'true'
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: windows/package-lock.json
+
+      - run: brew install --quiet xcodegen ffmpeg
+
+      - name: Make the page and the Xcode project
+        run: |
+          npm ci --prefix windows --ignore-scripts
+          npm rebuild --prefix windows esbuild
+          node windows/bundle.mjs ios
+          xcodegen --spec ios/project.yml
+
+      - name: Test on a simulated iPhone
+        run: |
+          phone=$(xcrun simctl list devices available -j | jq -r '[.devices | to_entries[] | select(.key | contains("iOS")) | .value[] | select(.name | startswith("iPhone"))] | last | .udid')
+          xcodebuild test -project ios/MrCoinFace.xcodeproj -scheme MrCoinFace -destination "platform=iOS Simulator,id=$phone" \
+            -derivedDataPath "$RUNNER_TEMP/build" -resultBundlePath ios/out/test.xcresult -parallel-testing-enabled NO -quiet
+
+      - name: Save screenshots
+        if: always()
+        run: xcrun xcresulttool export attachments --path ios/out/test.xcresult --output-path ios/out/shots
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-screenshots
+          path: ios/out/shots
+          if-no-files-found: ignore
+
+      - name: Build IPA
+        run: |
+          xcodebuild build -project ios/MrCoinFace.xcodeproj -scheme MrCoinFace -configuration Release -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/build" CODE_SIGNING_ALLOWED=NO -quiet
+          mkdir -p ios/out/Payload
+          cp -R "$RUNNER_TEMP/build/Build/Products/Release-iphoneos/MrCoinFace.app" ios/out/Payload/
+          app=ios/out/Payload/MrCoinFace.app
+          test "$(lipo -archs $app/MrCoinFace)" = arm64
+          test -f $app/web/index.html
+          plutil -p $app/Info.plist
+          cd ios/out && zip -qry MrCoinFace.ipa Payload
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MrCoinFace-ios
+          path: ios/out/MrCoinFace.ipa
+          if-no-files-found: error
+
   # Waits for every app in this release, so a failed build never leaves half a release.
   release:
     if: >-
       !cancelled() && startsWith(github.ref, 'refs/tags/') && needs.plan.result == 'success' && needs.build.result == 'success' &&
-      (needs.windows.result == 'success' || (needs.windows.result == 'skipped' && needs.plan.outputs.windows == 'false'))
-    needs: [plan, build, windows]
+      (needs.windows.result == 'success' || (needs.windows.result == 'skipped' && needs.plan.outputs.windows == 'false')) &&
+      (needs.ios.result == 'success' || (needs.ios.result == 'skipped' && needs.plan.outputs.ios == 'false'))
+    needs: [plan, build, windows, ios]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4

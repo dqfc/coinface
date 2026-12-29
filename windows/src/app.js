@@ -212,6 +212,7 @@ function fly() {
   };
   const onBlur = () => { paused = true; };
   const onFocus = () => { paused = false; };
+  const onHide = () => { paused = document.hidden; }; // iPhones don't always send blur and focus
   const fit = () => {
     if (game.width === canvas.clientWidth && game.height === canvas.clientHeight) return;
     const scale = devicePixelRatio;
@@ -228,12 +229,14 @@ function fly() {
     removeEventListener('keydown', onKey);
     removeEventListener('blur', onBlur);
     removeEventListener('focus', onFocus);
+    document.removeEventListener('visibilitychange', onHide);
   }
 
   canvas.onpointerdown = () => game.flap();
   addEventListener('keydown', onKey);
   addEventListener('blur', onBlur);
   addEventListener('focus', onFocus);
+  document.addEventListener('visibilitychange', onHide);
   show('fly', { parent: menu, sound: 'game', onLeave: stop }, canvas, backButton());
   fit(); // now, because fitting later would restart the game and lose a quick first flap
   sizes.observe(canvas);
@@ -242,7 +245,10 @@ function fly() {
 
 function score(points) {
   const share = async () => {
-    await navigator.clipboard.writeText(`I just scored ${points} on the Mr.CoinFace App. #BadogTime #MrCoinFace #WhatsApp`);
+    const text = `I just scored ${points} on the Mr.CoinFace App. #BadogTime #MrCoinFace #WhatsApp`;
+    const sheet = globalThis.webkit?.messageHandlers?.share; // only in the iOS app
+    if (sheet) return sheet.postMessage(text);
+    await navigator.clipboard.writeText(text);
     say('Copied. Paste it anywhere to share.');
   };
   show('score', { parent: menu, sound: null },
