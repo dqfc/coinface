@@ -6,6 +6,12 @@
   "author": "Mr.CoinFace App",
   "private": true,
   "main": "src/main.js",
+  "imports": {
+    "#look": {
+      "ios": "./src/look-plain.js",
+      "default": "./src/look.js"
+    }
+  },
   "scripts": {
     "bundle": "node bundle.mjs",
     "start": "npm run bundle && electron .",

@@ -34,6 +34,7 @@ await build({
   format: 'esm',
   minify: true,
   legalComments: 'linked',
+  conditions: ios ? ['ios'] : [], // picks the look, see "imports" in package.json
   target: ios ? 'safari16.4' : 'chrome140',
   define: { MUSIC_TYPE: ios ? '"m4a"' : '"ogg"' },
   loader: { '.woff2': 'file', '.woff': 'empty', '.md': 'text' },

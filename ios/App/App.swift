@@ -1,7 +1,7 @@
 import SwiftUI
 import WebKit
 
-/// The game is the same page as on Windows. It is inside the app, so only ads need the internet.
+/// The game is the same page as on Windows, with the look of the Android app. It is inside the app, so only ads need the internet.
 @main
 struct CoinFaceApp: App {
     var body: some Scene {

@@ -89,16 +89,6 @@ header .back { position: relative; inset: auto; flex: none; }
 .card p { margin-bottom: 12px; font-size: 14px; font-weight: 500; line-height: 20px; }
 .card md-linear-progress { width: 100%; margin-top: 16px; }
 
-/* Two in a row on phones */
-@media (max-width: 480px) {
-  .icons { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
-  .card { padding: 12px; }
-  .card md-filled-button {
-    --md-filled-button-leading-space: 16px;
-    --md-filled-button-trailing-space: 16px;
-  }
-}
-
 /* Settings */
 .settings header .coins { margin-left: auto; }
 .settings section { display: flex; flex-direction: column; gap: 16px; max-width: 480px; margin: 24px auto; padding: 0 16px; }

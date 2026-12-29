@@ -1,11 +1,8 @@
-import '@material/web/button/filled-button.js';
-import '@material/web/button/filled-tonal-button.js';
-import '@material/web/button/text-button.js';
-import '@material/web/progress/linear-progress.js';
-import '@material/web/switch/switch.js';
 import './app.css';
+import { button, musicSwitch, progress } from '#look'; // after app.css, which it builds on
 import policy from '../../PRIVACY.md';
 import { afterCrash, adActive, showAd } from './ads.js';
+import { el } from './el.js';
 import { Game } from './game.js';
 import * as music from './music.js';
 import * as store from './store.js';
@@ -16,15 +13,6 @@ const snackbar = document.getElementById('snackbar');
 let leave = () => {}; // stops whatever the current screen is running
 let back = null; // where Back and Esc go
 let snackbarTimer = 0;
-
-/** Makes an element: el('p', { className: 'x' }, 'text', child). */
-function el(tag, props = {}, ...children) {
-  const node = Object.assign(document.createElement(tag), props);
-  node.append(...children);
-  return node;
-}
-
-const button = (kind, text, onclick, props) => el(`md-${kind}-button`, { onclick, ...props }, text);
 
 function say(text) {
   snackbar.textContent = text;
@@ -100,7 +88,7 @@ function shop() {
       unlocked
         ? button('filled-tonal', current ? 'Equipped' : 'Equip', () => { store.equip(icon); refresh(); }, { disabled: current })
         : button('filled', `Watch ad ${watched}/${icon.price}`, () => buy(icon)),
-      el('md-linear-progress', { value: unlocked ? 1 : watched / icon.price, ariaLabel: `${icon.name} progress` }),
+      progress(unlocked ? 1 : watched / icon.price, icon.name),
     );
   }
 
@@ -128,11 +116,10 @@ function privacy() {
 }
 
 function settings() {
-  const toggle = el('md-switch', { selected: store.musicOn(), icons: true, ariaLabel: 'Music' });
-  toggle.addEventListener('change', () => {
-    store.setMusicOn(toggle.selected);
+  const setMusic = (on) => {
+    store.setMusicOn(on);
     music.play('menu');
-  });
+  };
 
   /** Coins only change once the ad has played, so a failed ad costs nothing. */
   const watch = async (amount) => {
@@ -145,7 +132,7 @@ function settings() {
   show('settings', { parent: menu },
     topBar('Settings', coinCount()),
     el('section', {},
-      el('label', { className: 'row' }, 'Music', toggle),
+      musicSwitch(store.musicOn(), setMusic),
       button('filled', 'Watch ad', () => watch(1)),
       ...(store.coins() >= store.AD_PRICE ? [button('filled-tonal', 'AD', () => watch(-store.AD_PRICE))] : []),
     ),

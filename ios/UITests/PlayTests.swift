@@ -36,7 +36,8 @@ final class PlayTests: XCTestCase {
         tap("Badog"); sleep(1); picture("badog"); tap("Back")
         tap("COIN"); sleep(1); picture("coin"); tap("Back")
         tap("Privacy policy"); sleep(1); picture("privacy"); tap("Back")
-        tap("Settings"); sleep(1); picture("settings"); tap("Back")
+        tap("Settings"); sleep(1); picture("settings")
+        tap("Music: on"); tap("Music: off"); tap("Back")
         XCTAssertTrue(button("Play").waitForExistence(timeout: 5))
     }
 

@@ -3,7 +3,7 @@ name: MrCoinFace
 options:
   bundleIdPrefix: com.coinface
   deploymentTarget:
-    iOS: '16.4' # the first WebKit with everything the Material components need
+    iOS: '16.4' # the same as the target in windows/bundle.mjs
 settings:
   SWIFT_VERSION: '5.0'
   # A release includes the iOS app only if this matches the tag.
