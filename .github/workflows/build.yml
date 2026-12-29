@@ -4,6 +4,10 @@ on:
   push:
     tags: ['*']
   workflow_dispatch:
+    inputs:
+      add_ios_to:
+        description: Existing release to add the iOS app to, such as 0.1.2 (optional)
+        default: ''
 
 permissions:
   contents: write
@@ -183,6 +187,21 @@ jobs:
           name: MrCoinFace-ios
           path: ios/out/MrCoinFace.ipa
           if-no-files-found: error
+
+  # For a release made before it had the iOS app. Fails if the release already has one.
+  add-ios:
+    if: inputs.add_ios_to != ''
+    needs: ios
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: MrCoinFace-ios
+
+      - run: gh release upload "$TAG" MrCoinFace.ipa --repo "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.add_ios_to }}
 
   # Waits for every app in this release, so a failed build never leaves half a release.
   release:
