@@ -89,7 +89,7 @@ try {
   });
   await step('shop: a watched ad unlocks and equips an icon', async () => {
     await button('Shop').click();
-    assert.equal(await page.locator('.card').count(), 11);
+    assert.equal(await page.locator('.card').count(), 12);
     const [bar, back] = [await page.locator('header').boundingBox(), await button('Back').boundingBox()];
     assert.ok(back.width < bar.width / 2, 'Back button fills the bar');
     await picture('shop');

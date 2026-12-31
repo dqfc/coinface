@@ -14,6 +14,7 @@ enum class Icon(val label: Int, val rarity: Int, val color: Int, val image: Int,
     PHONE(R.string.icon_phone, R.string.rarity_legendary, 0xFFBF5000.toInt(), R.drawable.phone, 7),
     DOLLAR(R.string.icon_dollar, R.string.rarity_exotic, 0xFF33691E.toInt(), R.drawable.dollarface, 8),
     FOENEM(R.string.icon_foenem, R.string.rarity_mythic, 0xFFC62828.toInt(), R.drawable.foenemface, 9),
+    PARAGRAPH(R.string.icon_paragraph, R.string.rarity_celestial, 0xFF283593.toInt(), R.drawable.paragraph, 15),
     CRAIG(R.string.icon_craig, R.string.rarity_godly, 0xFF6A1B9A.toInt(), R.drawable.craigface, 20)
 }
 
