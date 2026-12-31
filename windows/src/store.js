@@ -13,6 +13,7 @@ export const ICONS = [
   { id: 'PHONE', name: 'Mr.Phone', rarity: 'Legendary', color: '#bf5000', image: 'phone', price: 7 },
   { id: 'DOLLAR', name: 'Mr.DollarFace', rarity: 'Exotic', color: '#33691e', image: 'dollarface', price: 8 },
   { id: 'FOENEM', name: 'Mr.FoenemFace', rarity: 'Mythic', color: '#c62828', image: 'foenemface', price: 9 },
+  { id: 'PARAGRAPH', name: 'Mr.Paragraph', rarity: 'Celestial', color: '#283593', image: 'paragraph', price: 15 },
   { id: 'CRAIG', name: 'Mr.CraigFace', rarity: 'Godly', color: '#6a1b9a', image: 'craigface', price: 20 },
 ];
 

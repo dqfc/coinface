@@ -1,0 +1,70 @@
+/* For iOS and the web. Copies the Android app: its layouts, and the buttons and colors of its Theme.Material.Light. */
+:root { --md-sys-color-surface: #fafafa; --md-sys-color-on-surface: #000; }
+
+h1 { font-size: 24px; font-weight: 700; }
+
+button {
+  flex: none;
+  min-width: 80px;
+  height: 36px;
+  margin: 6px 4px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 2px;
+  background: #d6d7d7;
+  box-shadow: 0 1px 3px #0000004d;
+  color: #000000de;
+  font: 500 14px var(--md-ref-typeface-plain);
+  text-transform: uppercase;
+}
+button:active { background: #bdbebe; }
+button:disabled { background: #e9e9e9; box-shadow: none; color: #00000042; }
+button.text { background: none; box-shadow: none; }
+button.text:active { background: #0000001f; }
+
+.back { top: 8px; left: 8px; }
+.coins { font-size: 20px; font-weight: 700; }
+
+header { min-height: 64px; padding: 8px; }
+header h1 { position: absolute; inset-inline: 0; text-align: center; pointer-events: none; }
+
+.menu { gap: 12px; }
+.menu .hero { display: none; }
+.menu .coins, .settings header .coins { position: absolute; top: 12px; left: 12px; margin: 0; }
+.menu h1, .settings h1 { margin-bottom: 6px; font-size: 32px; line-height: 40px; }
+
+.icons { display: block; padding: 0 0 16px; }
+.card, .card.current {
+  display: grid;
+  grid-template: 'icon name button' 1fr 'icon rarity button' 1fr / 64px 1fr auto;
+  column-gap: 12px;
+  padding: 8px 16px;
+  border-radius: 0;
+  background: none;
+}
+.card img { grid-area: icon; width: 64px; height: 64px; margin: 0; }
+.card h2 { grid-area: name; align-self: end; font-size: 15px; font-weight: 700; line-height: 20px; }
+.card p { grid-area: rarity; margin: 0; font-weight: 400; }
+.card button { grid-area: button; align-self: center; margin-right: 0; font-size: 12px; }
+
+/* Phones use the full width like Android. On wide screens the buttons would end up far from their names. */
+@media (min-width: 700px) { .icons { max-width: 640px; } }
+
+.settings { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.settings header { display: contents; }
+.settings header h1 { position: static; }
+.settings header .back { position: absolute; top: 8px; right: 8px; left: auto; }
+.settings section { align-items: center; gap: 12px; margin: 12px 0 0; }
+
+.privacy article { padding: 0 16px 16px; }
+.privacy h2 { margin: 16px 0; font-size: 19px; font-weight: 700; }
+.privacy .title { font-size: 24px; }
+.privacy p { margin-bottom: 16px; line-height: 1.3; }
+
+body:has(.fly) { background: #70c5ce; }
+.badog .area { inset: 0; }
+.badog .face { width: 120px; height: 120px; }
+.score { gap: 18px; }
+.score .points { font-size: 96px; }
+
+#snackbar { width: max-content; padding: 12px 24px; border-radius: 24px; background: #323232e6; color: #fff; }

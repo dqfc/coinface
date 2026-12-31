@@ -1,13 +1,20 @@
 {
   "name": "mrcoinface",
   "productName": "Mr.CoinFace App",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Mr.CoinFace App for Windows",
   "author": "Mr.CoinFace App",
   "private": true,
   "main": "src/main.js",
+  "imports": {
+    "#look": {
+      "plain": "./src/look-plain.js",
+      "default": "./src/look.js"
+    }
+  },
   "scripts": {
     "bundle": "node bundle.mjs",
+    "web": "node bundle.mjs web",
     "start": "npm run bundle && electron .",
     "test": "node --test test/game.test.mjs",
     "smoke": "node test/smoke.mjs",

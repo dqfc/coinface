@@ -1,0 +1,57 @@
+# Makes the Xcode project: run "node windows/bundle.mjs ios" and then "xcodegen --spec ios/project.yml".
+name: MrCoinFace
+options:
+  bundleIdPrefix: com.coinface
+  deploymentTarget:
+    iOS: '16.4' # the same as the target in windows/bundle.mjs
+settings:
+  SWIFT_VERSION: '5.0'
+  # A release includes the iOS app only if this matches the tag.
+  MARKETING_VERSION: 0.1.3
+  CURRENT_PROJECT_VERSION: 1
+  TARGETED_DEVICE_FAMILY: '1,2'
+targets:
+  MrCoinFace:
+    type: application
+    platform: iOS
+    sources:
+      - App
+      - path: web
+        type: folder
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.coinface.app
+      ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Mr.CoinFace
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSRequiresIPhoneOS: true
+        ITSAppUsesNonExemptEncryption: false
+        UILaunchScreen: { UIColorName: Launch }
+        UIApplicationSceneManifest: { UIApplicationSupportsMultipleScenes: false }
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+  Tests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests]
+    dependencies: [{ target: MrCoinFace }]
+    settings: { GENERATE_INFOPLIST_FILE: YES }
+  UITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies: [{ target: MrCoinFace }]
+    settings: { GENERATE_INFOPLIST_FILE: YES }
+schemes:
+  MrCoinFace:
+    build:
+      targets: { MrCoinFace: all }
+    test:
+      targets: [Tests, UITests]

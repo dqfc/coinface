@@ -1,11 +1,8 @@
-import '@material/web/button/filled-button.js';
-import '@material/web/button/filled-tonal-button.js';
-import '@material/web/button/text-button.js';
-import '@material/web/progress/linear-progress.js';
-import '@material/web/switch/switch.js';
 import './app.css';
+import { button, musicSwitch, progress } from '#look'; // after app.css, which it builds on
 import policy from '../../PRIVACY.md';
 import { afterCrash, adActive, showAd } from './ads.js';
+import { el } from './el.js';
 import { Game } from './game.js';
 import * as music from './music.js';
 import * as store from './store.js';
@@ -16,15 +13,6 @@ const snackbar = document.getElementById('snackbar');
 let leave = () => {}; // stops whatever the current screen is running
 let back = null; // where Back and Esc go
 let snackbarTimer = 0;
-
-/** Makes an element: el('p', { className: 'x' }, 'text', child). */
-function el(tag, props = {}, ...children) {
-  const node = Object.assign(document.createElement(tag), props);
-  node.append(...children);
-  return node;
-}
-
-const button = (kind, text, onclick, props) => el(`md-${kind}-button`, { onclick, ...props }, text);
 
 function say(text) {
   snackbar.textContent = text;
@@ -100,7 +88,7 @@ function shop() {
       unlocked
         ? button('filled-tonal', current ? 'Equipped' : 'Equip', () => { store.equip(icon); refresh(); }, { disabled: current })
         : button('filled', `Watch ad ${watched}/${icon.price}`, () => buy(icon)),
-      el('md-linear-progress', { value: unlocked ? 1 : watched / icon.price, ariaLabel: `${icon.name} progress` }),
+      progress(unlocked ? 1 : watched / icon.price, icon.name),
     );
   }
 
@@ -128,11 +116,10 @@ function privacy() {
 }
 
 function settings() {
-  const toggle = el('md-switch', { selected: store.musicOn(), icons: true, ariaLabel: 'Music' });
-  toggle.addEventListener('change', () => {
-    store.setMusicOn(toggle.selected);
+  const setMusic = (on) => {
+    store.setMusicOn(on);
     music.play('menu');
-  });
+  };
 
   /** Coins only change once the ad has played, so a failed ad costs nothing. */
   const watch = async (amount) => {
@@ -145,7 +132,7 @@ function settings() {
   show('settings', { parent: menu },
     topBar('Settings', coinCount()),
     el('section', {},
-      el('label', { className: 'row' }, 'Music', toggle),
+      musicSwitch(store.musicOn(), setMusic),
       button('filled', 'Watch ad', () => watch(1)),
       ...(store.coins() >= store.AD_PRICE ? [button('filled-tonal', 'AD', () => watch(-store.AD_PRICE))] : []),
     ),
@@ -212,6 +199,7 @@ function fly() {
   };
   const onBlur = () => { paused = true; };
   const onFocus = () => { paused = false; };
+  const onHide = () => { paused = document.hidden; }; // iPhones don't always send blur and focus
   const fit = () => {
     if (game.width === canvas.clientWidth && game.height === canvas.clientHeight) return;
     const scale = devicePixelRatio;
@@ -228,12 +216,14 @@ function fly() {
     removeEventListener('keydown', onKey);
     removeEventListener('blur', onBlur);
     removeEventListener('focus', onFocus);
+    document.removeEventListener('visibilitychange', onHide);
   }
 
   canvas.onpointerdown = () => game.flap();
   addEventListener('keydown', onKey);
   addEventListener('blur', onBlur);
   addEventListener('focus', onFocus);
+  document.addEventListener('visibilitychange', onHide);
   show('fly', { parent: menu, sound: 'game', onLeave: stop }, canvas, backButton());
   fit(); // now, because fitting later would restart the game and lose a quick first flap
   sizes.observe(canvas);
@@ -242,7 +232,17 @@ function fly() {
 
 function score(points) {
   const share = async () => {
-    await navigator.clipboard.writeText(`I just scored ${points} on the Mr.CoinFace App. #BadogTime #MrCoinFace #WhatsApp`);
+    const text = `I just scored ${points} on the Mr.CoinFace App. #BadogTime #MrCoinFace #WhatsApp`;
+    const sheet = globalThis.webkit?.messageHandlers?.share; // only in the iOS app
+    if (sheet) return sheet.postMessage(text);
+    if (TARGET === 'web' && navigator.share) {
+      try {
+        return await navigator.share({ text });
+      } catch (e) {
+        if (e.name === 'AbortError') return; // the player closed the menu
+      }
+    }
+    await navigator.clipboard.writeText(text);
     say('Copied. Paste it anywhere to share.');
   };
   show('score', { parent: menu, sound: null },
