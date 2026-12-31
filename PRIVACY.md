@@ -1,6 +1,6 @@
 # Privacy Policy for Mr.CoinFace App
 
-Last updated: 28 December 2026
+Last updated: 31 December 2026
 
 **We don't run any servers or collect data about you ourselves. The app shows ads
 from Bro Ads, which loads them over the internet.**
@@ -12,7 +12,8 @@ equipped, whether music is turned on, and counts of the ads you have watched. We
 Android backup turned on, Android may include it in your own device backup.
 Uninstalling the app removes it from your device. The Windows app works the same
 way and keeps this in your Windows user folder. The iPhone and iPad app does too,
-and it may be included in your own iCloud or computer backup.
+and it may be included in your own iCloud or computer backup. The web version
+keeps this in your browser until you clear the site's data.
 
 ## Ads
 
@@ -30,18 +31,19 @@ button opens a website in your browser, which has its own policies.
 
 The app uses internet access to load ads, and asks for no other permission. It
 has no accounts. The Windows, iPhone and iPad apps also use the internet only to load ads.
+The web version also uses it to load the game itself from GitHub Pages.
 
 ## Sharing your score
 
 After a game, the app opens Android's share menu with a message containing your
 score. On iPhone and iPad, the Share button opens the share menu. On Windows, it
-copies that message instead. Nothing is sent unless you choose an app and send it. Whatever you share
+copies that message instead. The web version does whichever your browser supports. Nothing is sent unless you choose an app and send it. Whatever you share
 is then covered by that app's own privacy policy.
 
 ## Downloads and links
 
-The app is distributed through GitHub, and this policy is also hosted there. When you
-download the app or open a page there, GitHub handles your data under its own
+The app is distributed through GitHub, which also hosts the web version and this policy.
+When you download the app, play the web version or open a page there, GitHub handles your data under its own
 [privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 
 ## Changes

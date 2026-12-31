@@ -1,4 +1,4 @@
-/* Copies the Android app: its layouts, and the buttons and colors of its Theme.Material.Light. */
+/* For iOS and the web. Copies the Android app: its layouts, and the buttons and colors of its Theme.Material.Light. */
 :root { --md-sys-color-surface: #fafafa; --md-sys-color-on-surface: #000; }
 
 h1 { font-size: 24px; font-weight: 700; }
@@ -47,13 +47,16 @@ header h1 { position: absolute; inset-inline: 0; text-align: center; pointer-eve
 .card p { grid-area: rarity; margin: 0; font-weight: 400; }
 .card button { grid-area: button; align-self: center; margin-right: 0; font-size: 12px; }
 
+/* Phones use the full width like Android. On wide screens the buttons would end up far from their names. */
+@media (min-width: 700px) { .icons { max-width: 640px; } }
+
 .settings { display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .settings header { display: contents; }
 .settings header h1 { position: static; }
 .settings header .back { position: absolute; top: 8px; right: 8px; left: auto; }
 .settings section { align-items: center; gap: 12px; margin: 12px 0 0; }
 
-.privacy article { max-width: none; padding: 0 16px 16px; }
+.privacy article { padding: 0 16px 16px; }
 .privacy h2 { margin: 16px 0; font-size: 19px; font-weight: 700; }
 .privacy .title { font-size: 24px; }
 .privacy p { margin-bottom: 16px; line-height: 1.3; }

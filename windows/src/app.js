@@ -235,6 +235,13 @@ function score(points) {
     const text = `I just scored ${points} on the Mr.CoinFace App. #BadogTime #MrCoinFace #WhatsApp`;
     const sheet = globalThis.webkit?.messageHandlers?.share; // only in the iOS app
     if (sheet) return sheet.postMessage(text);
+    if (TARGET === 'web' && navigator.share) {
+      try {
+        return await navigator.share({ text });
+      } catch (e) {
+        if (e.name === 'AbortError') return; // the player closed the menu
+      }
+    }
     await navigator.clipboard.writeText(text);
     say('Copied. Paste it anywhere to share.');
   };

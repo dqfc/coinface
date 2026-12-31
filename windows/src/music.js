@@ -19,16 +19,16 @@ let menuOffset = 0;
 
 const tracks = ['bgm1', 'bgm2', 'bgm3'];
 let track = 0;
-const player = new Audio(`assets/${tracks[track]}.${MUSIC_TYPE}`);
+const player = new Audio(`assets/${tracks[track]}.${GAME_TYPE}`);
 player.volume = VOLUME;
 player.addEventListener('ended', () => {
   track = (track + 1) % tracks.length;
-  player.src = `assets/${tracks[track]}.${MUSIC_TYPE}`;
+  player.src = `assets/${tracks[track]}.${GAME_TYPE}`;
   if (wanted === 'game') player.play().catch(console.warn);
 });
 
 async function startMenu() {
-  menuSound ??= fetch(`assets/menu.${MUSIC_TYPE}`).then((r) => r.arrayBuffer()).then((data) => context.decodeAudioData(data));
+  menuSound ??= fetch(`assets/menu.${MENU_TYPE}`).then((r) => r.arrayBuffer()).then((data) => context.decodeAudioData(data));
   const buffer = await menuSound;
   if (wanted !== 'menu' || menuSource) return;
   menuSource = new AudioBufferSourceNode(context, { buffer, loop: true, loopStart: 0, loopEnd: MENU_SECONDS });
@@ -52,13 +52,21 @@ export function play(kind) {
   if (next === 'game') player.play().catch(console.warn);
 }
 
-// iPhones stop all sound while the app is in the background, and during calls.
+// iPhones stop all sound while the app is in the background, and during calls. Browsers wait for the first tap or key.
 function wake() {
   if (document.hidden) return;
   if (context.state !== 'running') context.resume().catch(console.warn);
   if (wanted === 'game' && player.paused) player.play().catch(console.warn);
 }
-document.addEventListener('visibilitychange', wake);
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) return wake();
+  // A browser would keep playing in a tab nobody sees.
+  if (TARGET === 'web') {
+    context.suspend().catch(console.warn);
+    player.pause();
+  }
+});
 addEventListener('pointerup', wake);
+addEventListener('keydown', wake);
 
 export const playing = () => ({ kind: wanted, menu: menuSource !== null, game: !player.paused });

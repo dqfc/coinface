@@ -1,4 +1,4 @@
-// The Windows look: Material 3. The iOS app uses look-plain.js instead.
+// The Windows look: Material 3. The iOS and web versions use look-plain.js instead.
 import '@material/web/button/filled-button.js';
 import '@material/web/button/filled-tonal-button.js';
 import '@material/web/button/text-button.js';

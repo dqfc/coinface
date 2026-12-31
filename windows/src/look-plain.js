@@ -1,4 +1,4 @@
-// The iOS look: the same as the Android app, with its plain gray buttons.
+// The look of the iOS and web versions: the same as the Android app, with its plain gray buttons.
 import './look-plain.css';
 import { el } from './el.js';
 

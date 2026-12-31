@@ -8,12 +8,13 @@
   "main": "src/main.js",
   "imports": {
     "#look": {
-      "ios": "./src/look-plain.js",
+      "plain": "./src/look-plain.js",
       "default": "./src/look.js"
     }
   },
   "scripts": {
     "bundle": "node bundle.mjs",
+    "web": "node bundle.mjs web",
     "start": "npm run bundle && electron .",
     "test": "node --test test/game.test.mjs",
     "smoke": "node test/smoke.mjs",

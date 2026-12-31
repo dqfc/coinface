@@ -35,6 +35,7 @@ html, body {
   font: 400 16px/1.5 var(--md-ref-typeface-plain);
   user-select: none;
   touch-action: manipulation;
+  overscroll-behavior: none;
   -webkit-tap-highlight-color: transparent;
   -webkit-touch-callout: none;
   -webkit-text-size-adjust: 100%;
